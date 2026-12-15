@@ -22,6 +22,7 @@
   --border:#dde3ea;--border-strong:#b8c2cd;--accent:#2447d6;--accent-contrast:#fff;--accent-2:#16264f;
   --ok:#1f7a43;--warn:#96660f;--danger:#c92f34;--gold:#e08a00;
   --c-reg:#2447d6;--c-week:#0f8b8d;--c-dec:#94533d;--c-work:#7a3fae;--c-boss:#c92f34;--c-self:#1f7a43;
+  --c-faith:#5b3fae;--c-craft:#c2417a;--c-digi:#1565a8;--c-bday:#d4721a;--c-special:#0f6e5c;--c-daily:#b06a00;--c-travel:#3b6e8f;--c-bills:#4f7a1f;
   --radius:10px;--radius-sm:6px;--shadow-1:0 1px 3px rgba(16,20,24,.07);--shadow-2:0 8px 24px rgba(16,20,24,.12);
   --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --font-body:"Public Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -164,6 +165,7 @@ button{font:inherit;cursor:pointer}
 .today-flag{color:var(--danger);font-weight:700;font-size:12px}
 
 .rpt-banner{margin:12px 0 0;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--border));border-radius:var(--radius);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.rpt-banner[hidden]{display:none}
 .rpt-banner b{font-family:var(--font-display)}
 .rpt-banner span{flex:1;min-width:200px}
 .rpt-banner button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px}
@@ -179,10 +181,59 @@ button{font:inherit;cursor:pointer}
 .rpt-note{font-size:12px;color:var(--muted);margin:8px 0 0!important}
 canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (max-width:560px){.toolbar{position:static}.chip{padding:5px 10px;font-size:13px}.tool{padding:5px 8px}.board h1{font-size:20px}.month-label{min-width:110px}.task{gap:8px}.wk .box{width:20px;height:20px}}
+
+/* Daily habits */
+.dh-nav{display:flex;align-items:center;gap:8px;padding:4px 14px 2px;font-size:14px;font-weight:600}
+.dh-nav button{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:8px;width:34px;height:30px;display:grid;place-items:center;cursor:pointer}
+.dh-nav .wk-of{flex:1;text-align:center;font-family:var(--font-display)}
+.dh-nav .wk-of small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--muted)}
+.dh-group{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:12px 8px 2px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:8px;border-top:1px solid var(--surface-2)}
+.dh:hover .del{opacity:1}
+.dh .txt{font-size:15px;line-height:1.3}
+.goal{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:99px;padding:2px 9px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.goal.met{background:var(--gold);color:#fff}
+.days{grid-column:1/-1;display:flex;gap:4px}
+.dc{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--muted);gap:2px;width:38px}
+.dc.today{color:var(--accent);font-weight:800}
+.dc.today .box,.dc.today .hrs{border-color:var(--accent)}
+.dc.off{visibility:hidden}
+.dc .box{width:26px;height:26px}
+.hrs{width:38px;height:28px;border:2px solid var(--border-strong);border-radius:7px;padding:0 2px;text-align:center;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;background:var(--surface);-moz-appearance:textfield;appearance:textfield}
+.hrs::-webkit-inner-spin-button,.hrs::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.hrs.has{background:color-mix(in srgb,var(--qc) 14%,var(--surface));border-color:var(--qc)}
+.dh-note{padding:2px 14px 6px;font-size:12.5px;color:var(--muted)}
+@media (min-width:760px){.dh{grid-template-columns:minmax(0,1fr) auto auto auto}.days{grid-column:auto;order:1}.dh .goal{order:2;min-width:64px;text-align:center}.dh .del{order:3}}
+.dh-manage{margin:4px 14px 12px;font-size:13px}
+.dh-manage summary{cursor:pointer;color:var(--accent);font-weight:600}
+.dh-manage table{width:100%;border-collapse:collapse;margin:6px 0}
+.dh-manage td{padding:4px 2px;border-bottom:1px solid var(--surface-2)}
+.dh-manage select,.dh-manage input{border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px;font:inherit;font-size:13px;background:var(--surface)}
+.dh-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dh-form input[name=name]{flex:1;min-width:160px}
+.dh-form button{border:0;background:var(--accent-2);color:#fff;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
+/* Bill and reimbursement logs */
+.log{padding:2px 14px 10px}
+.log h4{font-family:var(--font-display);font-size:13.5px;margin:10px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.log h4 span{font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:12.5px}
+.log ul{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--surface-2);font-size:14px;flex-wrap:wrap}
+.log li .what{flex:1;min-width:140px}
+@media (max-width:560px){.log li .what{flex-basis:100%}}
+.log li .amt{font-variant-numeric:tabular-nums;color:var(--muted)}
+.log li .del{opacity:.7}
+.log .empty{color:var(--muted);font-size:13px}
+.log form{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.log form input{flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font:inherit;font-size:14px;background:var(--surface-2)}
+.log form input.amt-in{flex:0 0 96px;min-width:0}
+.log form button{border:0;background:var(--accent-2);color:#fff;border-radius:8px;padding:0 12px;font-size:13px;font-weight:600}
+.st{border:1px solid var(--border-strong);background:var(--surface);border-radius:99px;font-size:12px;padding:2px 10px;font-weight:600;color:var(--muted);cursor:pointer}
+.st.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.log .sum{font-size:13px;color:var(--muted);margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   body{background:#fff;color:#000;font-size:11.5px}
-  .toolbar,.add,.del,.rpt-banner,.bd-manage,.mtn input,.toast,.modal,canvas,.month-nav button,.badges,.hint,.reward input::placeholder{display:none!important}
+  .toolbar,.add,.del,.rpt-banner,.dh-manage,.dh-nav button,.log form,.st:not(.on),.bd-manage,.mtn input,.toast,.modal,canvas,.month-nav button,.badges,.hint,.reward input::placeholder{display:none!important}
   .board{background:#fff;color:#000;box-shadow:none;border:1px solid #000;padding:8px 12px}
   .board h1,.board .title-line{color:#000}.level-badge,.bar,.kpis{display:none}
   .quest{box-shadow:none;break-inside:avoid;border:1px solid #999;border-left:4px solid #000}
@@ -271,22 +322,23 @@ var QUESTS=[
   ["Run, fold and put away all the laundry",5,W],["Take out trash and recycling",5,W],
   ["Wipe kitchen counters, stovetop and sink",5,W],["Sweep or vacuum high-traffic floors",5,W],
   ["Toss old leftovers, plan meals, make the grocery list",5,W],
-  ["10-minute speed tidy of the living room",5,W],["Swap in fresh bath and kitchen towels",5,W]]},
+  ["10-minute speed tidy of the living room",5,{w:1,x:1}],["Swap in fresh bath and kitchen towels",5,W],
+  ["Clean out my purse: receipts, trash, restock essentials",5,W]]},
  {id:"faith",name:"Faith and Ministry",tag:"Grow and serve",color:"var(--c-faith)",tasks:[
-  ["Bible reading at least 5 days this week",5,W],["Quiet prayer time every day this week",5,W],
+  ["Bible reading at least 5 days this week",5,{w:1,x:1}],["Quiet prayer time every day this week",5,{w:1,x:1}],
   ["Plan this Sunday's Sunday School lesson",10,W],
   ["Update my prayer list for the month",5],
   ["Prep next month's Sunday School materials and handouts",10],
   ["Type up business meeting minutes within 3 days of the meeting",15],
   ["Send minutes for review, then file the approved copy",10]]},
  {id:"craft",name:"Craft Corner",tag:"Make time to make",color:"var(--c-craft)",tasks:[
-  ["Crochet time: at least one relaxing session",5,W],
+  ["Crochet time: at least one relaxing session",5,{w:1,x:1}],
   ["Finish (or frog) one work in progress",10],
   ["Wind and bag loose yarn; label leftover skeins",5],
   ["Put every craft supply back in its home",5]]},
  {id:"w1",name:"Kitchen and Pantry Raid",tag:"Week 1 quest",color:"var(--c-week)",week:1,tasks:[
   ["Empty and wipe fridge shelves and drawers",15],["Clean the microwave inside and out",10],
-  ["Toss expired pantry items and spices",10],["Clean the dishwasher filter and run a cleaning cycle",10],
+  ["Toss expired pantry items and spices",10],["Clean the dishwasher filter and run a cleaning cycle",10,{x:1}],
   ["Wipe cabinet fronts and handles",10],["Restock basics: soap, sponges, foil, trash bags",5]]},
  {id:"w2",name:"Bedroom and Laundry Rescue",tag:"Week 2 quest",color:"var(--c-week)",week:2,tasks:[
   ["Wash all bedding, pillow covers and blankets",15],["Dust dressers, nightstands and the ceiling fan",10],
@@ -319,10 +371,16 @@ var QUESTS=[
   ["Toss old makeup and expired medicine (safely)",10],["Recycle food containers with no matching lid",5],
   ["Clear one shelf or countertop completely",10],["Drop off the donation bag",10]]},
  {id:"work",name:"Work Power-Ups",tag:"Productive practices",color:"var(--c-work)",tasks:[
-  ["Monday: write your top 3 priorities for the week",5,W],["Friday: get the work inbox under 20",5,W],
-  ["Update the mileage and travel log",5,W],["Block one 90-minute focus session",5,W],
-  ["Submit expense and reimbursement paperwork",10],["Tidy the desk and file loose papers",10],
+  ["Monday: write your top 3 priorities for the week",5,{w:1,x:1}],["Friday: get the work inbox under 20",5,W],
+  ["Update the mileage and travel log",5,{w:1,x:1}],["Block one 90-minute focus session",5,W],
+  ["Submit expense and reimbursement paperwork",10,{x:1}],["Tidy the desk and file loose papers",10],
   ["Review next month's meetings and deadlines",10]]},
+ {id:"travel",name:"Travel and Reimbursements",tag:"Monthly paperwork",color:"var(--c-travel)",reimb:true,blurb:"Add each trip or expense below. Anything not yet paid carries into next month until you mark it Paid.",tasks:[
+  ["Submit the monthly travel authorization",10],
+  ["Submit all outstanding reimbursement paperwork",10],
+  ["Check that last month's reimbursements were paid",5]]},
+ {id:"bills",name:"Bill Pay",tag:"Log what you paid",color:"var(--c-bills)",billLog:true,blurb:"Type in each bill as you pay it. Logging one checks off that week's box.",tasks:[
+  ["Pay the bills due this week and log them below",5,W]]},
  {id:"boss",name:"Boss Battle",tag:"One big monthly win",color:"var(--c-boss)",boss:true,tasks:[
   ["Round 1: Empty it out",15],["Round 2: Sort into keep, donate and toss",20],
   ["Round 3: Put it back with labels or bins",20],["Victory lap: haul the toss and donate piles away",15]]},
@@ -358,7 +416,7 @@ var QUESTS=[
   ["Winter-ready the car: battery, wipers, scraper",10,Q(12,11)],
   ["Annual physical and eye exam (set your month)",10,Q(12,1)]]},
  {id:"self",name:"Self-Care Side Quests",tag:"Bonus XP",color:"var(--c-self)",tasks:[
-  ["Walk 20 minutes, three times",5,W],["Lights out on time five nights",5,W],
+  ["Walk 20 minutes, three times",5,{w:1,x:1}],["Lights out on time five nights",5,{w:1,x:1}],
   ["Call or visit someone you care about",5],["Do something just for fun",5]]}
 ];
 var BADGES=[
@@ -366,20 +424,83 @@ var BADGES=[
  {id:"craft",name:"Hook Master"},{id:"w1",name:"Kitchen Captain"},{id:"w2",name:"Sweet Dreams"},
  {id:"w3",name:"Sparkle Squad"},{id:"w4",name:"Admin Ace"},{id:"digi",name:"Digital Detox"},
  {id:"bday",name:"Card Carrier"},{id:"dec",name:"Clutter Crusher"},{id:"work",name:"Power Player"},
- {id:"boss",name:"Boss Slayer"},{id:"special",name:"Mission Control"},{id:"self",name:"Self-Care Star"},
+ {id:"boss",name:"Boss Slayer"},{id:"special",name:"Mission Control"},{id:"travel",name:"Paper Trail"},{id:"bills",name:"Bill Boss"},{id:"self",name:"Self-Care Star"},
+ {id:"roll",name:"On a Roll"},{id:"daily",name:"Unbroken"},
  {id:"half",name:"Halfway Hero"},{id:"all",name:"Perfect Month"}
 ];
-var LEVELS=[[0,"Rookie Tidier"],[50,"Dust Bunny Wrangler"],[120,"Clutter Buster"],[210,"Chore Champion"],
- [320,"Order Wizard"],[450,"Home Hero"],[590,"Master of the Manor"],[740,"Household Legend"],[900,"Grand Champion of Home"]];
+var LEVELS=[[0,"Rookie Tidier"],[100,"Dust Bunny Wrangler"],[240,"Clutter Buster"],[420,"Chore Champion"],
+ [640,"Order Wizard"],[900,"Home Hero"],[1180,"Master of the Manor"],[1480,"Household Legend"],[1800,"Grand Champion of Home"]];
 var CHEERS=["Nice!","Boom!","Crushed it!","Look at you go!","Done and done!","Smooth!","One less thing!","Heck yes!","On a roll!","Gold star!","Well done, good and faithful!"];
 var MTNS=[{id:"email",name:"Email mountain",unit:"emails",def:30000},{id:"phone",name:"Phone photos",unit:"photos",def:0},{id:"pc",name:"Computer photos",unit:"photos",def:0}];
+
+/* Daily habits: checked by day, Monday to Sunday. goal = days per week (0 = no goal). work = Mon-Fri only. hours = log hours instead of a check */
+var DAILY=[
+ {id:"bible",g:"Faith",text:"Bible reading",goal:5},
+ {id:"pray",g:"Faith",text:"Prayer time",goal:7},
+ {id:"thanks",g:"Faith",text:"Write one thing I'm thankful for or a prayer answered",goal:3},
+ {id:"dishes",g:"Kitchen and home",text:"Wash, dry and put away the dishes",goal:7},
+ {id:"reset",g:"Kitchen and home",text:"Night reset: wipe counters and sink, nothing left in the sink",goal:5},
+ {id:"bed",g:"Kitchen and home",text:"Make the bed",goal:5},
+ {id:"tidy",g:"Kitchen and home",text:"10-minute evening tidy",goal:5},
+ {id:"laundry",g:"Kitchen and home",text:"Start or finish a load of laundry",goal:2},
+ {id:"mail",g:"Kitchen and home",text:"Open and sort the day's mail; toss junk right away",goal:5},
+ {id:"ready",g:"Kitchen and home",text:"Get tomorrow ready: clothes, bag, keys, lunch",goal:5},
+ {id:"email",g:"Digital declutter",text:"Delete or archive at least 50 emails",goal:5},
+ {id:"photos",g:"Digital declutter",text:"Delete 25 phone photos",goal:3},
+ {id:"inbox",g:"Digital declutter",text:"Deal with today's new email the same day",goal:5},
+ {id:"crochet",g:"Craft",text:"Crochet time (hours each day)",goal:5,hours:true},
+ {id:"water",g:"Health and self-care",text:"Drink 8 glasses of water",goal:5},
+ {id:"walk",g:"Health and self-care",text:"Walk or move for 20 minutes",goal:3},
+ {id:"meds",g:"Health and self-care",text:"Take my vitamins or medicines",goal:7},
+ {id:"lights",g:"Health and self-care",text:"Lights out on time",goal:5},
+ {id:"screens",g:"Health and self-care",text:"No screens the last 30 minutes before bed",goal:3},
+ {id:"top3",g:"Workdays",text:"Write today's top 3 before opening email",goal:5,work:true},
+ {id:"miles",g:"Workdays",text:"Log mileage and travel the same day (travel days)",goal:0,work:true},
+ {id:"desk",g:"Workdays",text:"End-of-day desk reset; look at tomorrow's calendar",goal:5,work:true}
+];
+var DXP=1,DBONUS=5,HXP=5,HCAP=10,HBONUS=10,DAYL=["M","T","W","T","F","S","S"];
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function mondayOf(d){return addD(d,-((d.getDay()+6)%7));}
+/* A Monday-to-Sunday week counts toward the month that holds most of its days (its Thursday). */
+function weeksOf(y,m){var a=[],w=mondayOf(new Date(y,m,1));if(addD(w,3).getMonth()!==m)w=addD(w,7);
+  while(addD(w,3).getMonth()===m&&addD(w,3).getFullYear()===y){a.push(w);w=addD(w,7);}return a;}
+function habits(){
+  var out=DAILY.filter(function(h){return S.hidden.indexOf("d."+h.id)<0;}).map(function(h){return {id:h.id,g:h.g,text:h.text,hours:!!h.hours,work:!!h.work,goal:S.dgoal[h.id]!==undefined?S.dgoal[h.id]:h.goal};});
+  S.dcustom.forEach(function(c){out.push({id:c.id,g:"My habits",text:c.text,work:!!c.work,goal:S.dgoal[c.id]!==undefined?S.dgoal[c.id]:c.goal,custom:true});});
+  return out;
+}
+function dval(d,id){var r=S.daily[ymd(d)];return r&&r[id]?r[id]:0;}
+function hstat(h,mon){
+  var nd=h.work?5:7,cnt=0,hrs=0;
+  for(var i=0;i<nd;i++){var v=dval(addD(mon,i),h.id);if(h.hours)hrs+=+v||0;else if(v)cnt++;}
+  if(h.hours){var g=h.goal||0,met=g>0&&hrs>=g;
+    return {hrs:hrs,cnt:hrs,met:met,slot:g>0,xp:Math.min(Math.floor(hrs),HCAP)*HXP+(met?HBONUS:0),max:HCAP*HXP+(g>0?HBONUS:0),goal:g};}
+  var gg=Math.min(h.goal||0,nd),m2=gg>0&&cnt>=gg;
+  return {cnt:cnt,met:m2,slot:gg>0,xp:cnt*DXP+(m2?DBONUS:0),max:nd*DXP+(gg>0?DBONUS:0),goal:gg};
+}
+function dailyTotals(){
+  var r={xp:0,max:0,met:0,slots:0,roll:false,weeks:[]},hs=habits();
+  weeksOf(view.y,view.m).forEach(function(mon){var wm=0,ws=0;
+    hs.forEach(function(h){var st=hstat(h,mon);r.xp+=st.xp;r.max+=st.max;if(st.slot){ws++;if(st.met)wm++;}});
+    r.met+=wm;r.slots+=ws;if(ws&&wm===ws)r.roll=true;r.weeks.push({mon:mon,met:wm,slots:ws});});
+  return r;
+}
+function defaultDW(){var ws=weeksOf(view.y,view.m),t=ymd(mondayOf(now));
+  for(var i=0;i<ws.length;i++)if(ymd(ws[i])===t)return ws[i];return ws[0];}
+function clampDW(d){var ws=weeksOf(view.y,view.m),k=ymd(mondayOf(d));
+  for(var i=0;i<ws.length;i++)if(ymd(ws[i])===k)return ws[i];return k<ymd(ws[0])?ws[0]:ws[ws.length-1];}
+function parseAmt(v){var n=parseFloat(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?null:Math.round(n*100)/100;}
+function money(n){return "$"+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function weekRange(w){var a=[1,8,15,22][w-1],b=w===4?new Date(view.y,view.m+1,0).getDate():a+6;return MON[view.m]+" "+a+"–"+b;}
 
 /* ---- State ---- */
 var S;
 try{S=JSON.parse(localStorage.getItem(STORE))||{};}catch(e){S={};}
 function norm(){S.months=S.months||{};S.custom=S.custom||[];S.hidden=S.hidden||[];S.collapsed=S.collapsed||{};
   S.starts=S.starts||{};S.bdays=S.bdays||[];S.mtn=S.mtn||{};
-  if(!S.mtn.email)S.mtn.email={start:30000,cur:30000,log:{}};}
+  if(!S.mtn.email)S.mtn.email={start:30000,cur:30000,log:{}};
+  S.daily=S.daily||{};S.dgoal=S.dgoal||{};S.dcustom=S.dcustom||[];S.bills=S.bills||{};S.reimb=S.reimb||[];}
 norm();
 var memOnly=false;
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){memOnly=true;}}
@@ -390,12 +511,13 @@ function M(){var k=mKey();if(!S.months[k])S.months[k]={done:{},reward:"",boss:""
 function isNowMonth(){return view.y===now.getFullYear()&&view.m===now.getMonth();}
 function currentWeek(){if(!isNowMonth())return "all";var d=now.getDate();return d<=7?1:d<=14?2:d<=21?3:4;}
 view.week=currentWeek();
+view.dw=defaultDW();
 
 function dueIn(t,m0){if(!t.every||t.every===1)return true;return (((m0+1)-t.start)%t.every+t.every)%t.every===0;}
 function allTasks(q){
   var out=[];
   q.tasks.forEach(function(r,i){var id=q.id+"."+i,o=r[2]||{};
-    if(S.hidden.indexOf(id)>=0)return;
+    if(o.x||S.hidden.indexOf(id)>=0)return;
     out.push({id:id,text:r[0],xp:r[1],rep:!!o.w,every:o.e||0,start:S.starts[id]||o.s||1});});
   S.custom.forEach(function(c){if(c.q===q.id)out.push({id:c.id,text:c.text,xp:c.xp,rep:!!c.rep,every:c.every||0,start:S.starts[c.id]||c.start||1,custom:true});});
   return out;
@@ -421,13 +543,16 @@ function totals(){
   QUESTS.forEach(function(q){var a=0,b=0;
     taskList(q).forEach(function(t){slots(t).forEach(function(w){b++;max+=t.xp;n++;if(isDone(t,w)){a++;xp+=t.xp;checks++;}});});
     per[q.id]={done:a,total:b};});
-  return {xp:xp,max:max,checks:checks,slots:n,per:per};
+  var D=dailyTotals();xp+=D.xp;max+=D.max;checks+=D.met;n+=D.slots;per.daily={done:D.met,total:D.slots};
+  return {xp:xp,max:max,checks:checks,slots:n,per:per,roll:D.roll,D:D};
 }
 function levelFor(xp){var i=0;for(var j=0;j<LEVELS.length;j++)if(xp>=LEVELS[j][0])i=j;return i;}
 function earnedBadges(T){
   var e=[];
   if(T.checks>0)e.push("first");
   QUESTS.forEach(function(q){var p=T.per[q.id];if(p&&p.total&&p.done===p.total)e.push(q.id);});
+  if(T.roll)e.push("roll");
+  if(T.per.daily.total&&T.per.daily.done===T.per.daily.total)e.push("daily");
   if(T.slots&&T.checks/T.slots>=.5)e.push("half");
   if(T.slots&&T.checks===T.slots)e.push("all");
   return e;
@@ -462,7 +587,7 @@ function renderToolbar(){
   $("toolbar").innerHTML=opts.map(function(o){
     var p=T.per["w"+o[0]],cleared=p&&p.total&&p.done===p.total;
     return '<button class="chip" data-week="'+o[0]+'" aria-pressed="'+(String(view.week)===String(o[0]))+'">'+o[1]+(o[0]===cw?" (now)":"")+(cleared?'<span class="dot" title="Week quest cleared"></span>':"")+'</button>';
-  }).join("")+'<span class="spacer"></span><button class="tool" id="printBtn">'+ICON.print+'Print</button><button class="tool" id="backupBtn" title="Save a copy of your progress">'+ICON.down+'Back up</button><button class="tool" id="restoreBtn" title="Load a backup file">'+ICON.up+'Restore</button><button class="tool" id="resetBtn">'+ICON.reset+'Reset month</button>';
+  }).join("")+'<span class="spacer"></span><button class="tool" id="rptBtn" title="Send yourself a progress report">'+ICON.mail+'Email report</button><button class="tool" id="printBtn">'+ICON.print+'Print</button><button class="tool" id="backupBtn" title="Save a copy of your progress">'+ICON.down+'Back up</button><button class="tool" id="restoreBtn" title="Load a backup file">'+ICON.up+'Restore</button><button class="tool" id="resetBtn">'+ICON.reset+'Reset month</button>';
   $("hint").textContent=view.week==="plan"?"Your year at a glance: special missions and birthdays by month. Change due months in the table at the bottom."
     :view.week==="all"?"Showing everything due this month. Weekly tasks have a box for each week (W1 to W4)."
     :"Week "+view.week+" (days "+[1,8,15,22][view.week-1]+" to "+(view.week===4?"end of month":[7,14,21][view.week-1])+"): this week's quest, this week's regulars, and anytime tasks.";
@@ -494,9 +619,71 @@ function bdayManageHTML(){
       :'<p style="color:var(--muted);margin:4px 0">No birthdays yet. Add family and friends above and their card and wish reminders will show up in the right month.</p>')+
     '</details>';
 }
+function dailyHTML(){
+  if(!view.dw||weeksOf(view.y,view.m).every(function(w){return ymd(w)!==ymd(view.dw);}))view.dw=defaultDW();
+  var mon=view.dw,hs=habits(),ws=weeksOf(view.y,view.m),wi=ws.map(ymd).indexOf(ymd(mon));
+  var met=0,slots=0,stats={};
+  hs.forEach(function(h){var st=hstat(h,mon);stats[h.id]=st;if(st.slot){slots++;if(st.met)met++;}});
+  var col=S.collapsed.daily?" collapsed":"",pct=slots?Math.round(met/slots*100):0,today=ymd(now);
+  var html='<section class="quest daily'+col+(slots&&met===slots?" cleared":"")+'" style="--qc:var(--c-daily)" data-q="daily">'+
+    '<div class="quest-head" data-toggle="daily" role="button" tabindex="0" aria-expanded="'+!S.collapsed.daily+'"><div style="flex:1"><span class="tag">Every day · weeks run Monday to Sunday</span><h2>Daily Habits</h2></div><span class="qprog" id="dProg">'+met+"/"+slots+' goals</span>'+ICON.chev+'</div>'+
+    '<div class="qbar"><i id="dBar" style="width:'+pct+'%"></i></div>';
+  if(S.collapsed.daily)return html+'</section>';
+  var sun=addD(mon,6);
+  html+='<div class="dh-nav"><button data-dwnav="-1" aria-label="Previous week"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+    '<span class="wk-of">Mon '+MON[mon.getMonth()]+' '+mon.getDate()+' – Sun '+MON[sun.getMonth()]+' '+sun.getDate()+'<small>Week '+(wi+1)+' of '+ws.length+' in '+MONTHS[view.m]+'</small></span>'+
+    '<button data-dwnav="1" aria-label="Next week"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button></div>'+
+    '<div class="dh-note">Check a box each day you do it. Hit the weekly goal for +'+DBONUS+' bonus XP. Crochet: type the hours each day; every hour is +'+HXP+' XP.</div><ul class="tasks">';
+  var lastG="";
+  hs.forEach(function(h){
+    var st=stats[h.id];
+    if(h.g!==lastG){html+='<li class="dh-group">'+esc(h.g)+'</li>';lastG=h.g;}
+    var pill=h.hours?(+st.hrs.toFixed(2))+' / '+st.goal+' hrs':(st.goal?st.cnt+' / '+st.goal:st.cnt+' days');
+    html+='<li class="dh"><span class="txt">'+esc(h.text)+'</span><span class="goal'+(st.met?" met":"")+'" id="gp_'+h.id+'">'+pill+'</span>'+
+      '<button class="del" data-ddel="'+h.id+'" aria-label="Remove habit" title="Remove habit">'+ICON.x+'</button><span class="days">';
+    for(var i=0;i<7;i++){var d=addD(mon,i),k=ymd(d),off=h.work&&i>4,v=dval(d,h.id),lab=DAYL[i]+' '+d.getDate();
+      html+='<label class="dc'+(k===today?" today":"")+(off?" off":"")+'"><span>'+DAYL[i]+'</span>';
+      if(off)html+='<span class="box" style="visibility:hidden"></span>';
+      else if(h.hours)html+='<input class="hrs'+(v?" has":"")+'" type="number" min="0" max="24" step="0.25" inputmode="decimal" data-hrs="'+h.id+'" data-d="'+k+'" value="'+(v||"")+'" placeholder="0" aria-label="'+esc(h.text)+', '+lab+', hours">';
+      else html+='<input type="checkbox" class="box" data-h="'+h.id+'" data-d="'+k+'"'+(v?" checked":"")+' aria-label="'+esc(h.text)+', '+lab+'">';
+      html+='</label>';}
+    html+='</span></li>';
+  });
+  if(!hs.length)html+='<li class="task"><span class="txt" style="color:var(--muted)">No daily habits. Add one below.</span></li>';
+  html+='</ul><details class="dh-manage"'+(S.dhOpen?" open":"")+'><summary>Change goals or add a daily habit</summary><table><tbody>';
+  hs.forEach(function(h){var mx=h.hours?20:(h.work?5:7),o="";
+    for(var g=0;g<=mx;g++)o+='<option value="'+g+'"'+(g===h.goal?" selected":"")+'>'+(g===0?"No goal":h.hours?g+" hrs a week":g+" of "+(h.work?5:7)+" days")+'</option>';
+    html+='<tr><td>'+esc(h.text)+'</td><td style="text-align:right"><select data-dgoal="'+h.id+'" aria-label="Weekly goal for '+esc(h.text)+'">'+o+'</select></td></tr>';});
+  html+='</tbody></table><form class="dh-form" id="dhForm"><input name="name" placeholder="New daily habit" required aria-label="New daily habit">'+
+    '<select name="goal" aria-label="Weekly goal">'+[1,2,3,4,5,6,7].map(function(g){return '<option value="'+g+'"'+(g===5?" selected":"")+'>'+g+' days a week</option>';}).join("")+'</select>'+
+    '<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" name="work"> Workdays only</label><button type="submit">Add</button></form></details></section>';
+  return html;
+}
+function billsHTML(){
+  var list=S.bills[mKey()]||[],wks=view.week==="all"?[1,2,3,4]:[view.week],html='<div class="log">',tot=0,n=0;
+  list.forEach(function(b){n++;if(b.amt!=null)tot+=b.amt;});
+  wks.forEach(function(w){var items=list.filter(function(b){return b.w===w;});
+    html+='<h4>Week '+w+'<span>'+weekRange(w)+'</span></h4><ul>';
+    items.forEach(function(b){html+='<li><span class="what">'+esc(b.name)+'</span>'+(b.amt!=null?'<span class="amt">'+money(b.amt)+'</span>':'')+'<button class="del" data-billdel="'+b.id+'" aria-label="Remove '+esc(b.name)+'">'+ICON.x+'</button></li>';});
+    if(!items.length)html+='<li class="empty">Nothing logged yet.</li>';
+    html+='</ul><form data-bill="'+w+'"><input name="name" placeholder="Bill paid (electric, phone...)" required aria-label="Bill paid in week '+w+'"><input name="amt" class="amt-in" inputmode="decimal" placeholder="Amount" aria-label="Amount"><button type="submit">Log it</button></form>';});
+  html+='<div class="sum">'+MONTHS[view.m]+' so far: '+n+' bill'+(n===1?"":"s")+' paid'+(tot?', '+money(tot):'')+'</div></div>';
+  return html;
+}
+function reimbHTML(){
+  var mk=mKey(),items=S.reimb.filter(function(r){return !r.paid||r.paidOn===mk;}),open=S.reimb.filter(function(r){return !r.paid;}),owed=0;
+  open.forEach(function(r){if(r.amt!=null)owed+=r.amt;});
+  var html='<div class="log"><h4>Reimbursement tracker<span>'+open.length+' waiting'+(owed?', '+money(owed):'')+'</span></h4><ul>';
+  items.forEach(function(r){html+='<li><span class="what">'+esc(r.text)+'</span>'+(r.amt!=null?'<span class="amt">'+money(r.amt)+'</span>':'')+
+    '<button class="st'+(r.sub?" on":"")+'" data-rst="sub" data-rid="'+r.id+'" aria-pressed="'+!!r.sub+'">Submitted</button><button class="st'+(r.paid?" on":"")+'" data-rst="paid" data-rid="'+r.id+'" aria-pressed="'+!!r.paid+'">Paid</button>'+
+    '<button class="del" data-rdel="'+r.id+'" aria-label="Remove '+esc(r.text)+'">'+ICON.x+'</button></li>';});
+  if(!items.length)html+='<li class="empty">Nothing outstanding. Add a trip or expense when you have one.</li>';
+  html+='</ul><form data-reimb="1"><input name="name" placeholder="Trip or expense (e.g., Charleston, Dec 3)" required aria-label="Trip or expense"><input name="amt" class="amt-in" inputmode="decimal" placeholder="Amount" aria-label="Amount"><button type="submit">Add</button></form></div>';
+  return html;
+}
 function renderQuests(){
   if(view.week==="plan")return renderPlan();
-  var html="",T=totals();
+  var html=dailyHTML(),T=totals();
   QUESTS.forEach(function(q){
     if(view.week!=="all"&&q.week&&q.week!==view.week)return;
     var tl=taskList(q),p=T.per[q.id],pct=p.total?Math.round(p.done/p.total*100):0;
@@ -528,6 +715,8 @@ function renderQuests(){
     if(!tl.length)html+='<li class="task"><span class="txt" style="color:var(--muted)">'+(q.special?"No special missions due this month. Enjoy the breather.":q.birthdays?"No birthdays this month.":"No tasks here. Add one below.")+'</span></li>';
     html+='</ul>';
     if(q.birthdays&&!S.collapsed[q.id])html+=bdayManageHTML();
+    if(q.billLog&&!S.collapsed[q.id])html+=billsHTML();
+    if(q.reimb&&!S.collapsed[q.id])html+=reimbHTML();
     html+='<form class="add" data-add="'+q.id+'"><input placeholder="'+(q.special?"Add a repeating mission...":"Add your own task...")+'" aria-label="New task for '+esc(q.name)+'">'+
       (q.special?'<select aria-label="How often"><option value="3">Quarterly</option><option value="6">Twice a year</option><option value="12" selected>Yearly</option></select>':"")+
       (q.rep||["reg"].indexOf(q.id)>=0?"":(!q.special?'<select aria-label="How often"><option value="0">Every month</option><option value="w">Every week</option></select>':""))+
@@ -577,6 +766,39 @@ function confetti(){
 }
 
 /* ---- Events ---- */
+function celebrate(before,after,msg){
+  toast(msg);
+  if(after.li>before.li){confetti();modal(String(after.li+1),"Level up: "+LEVELS[after.li][1],"You hit "+LEVELS[after.li][0]+" XP this month. Keep stacking wins.");return;}
+  var newB=after.eb.filter(function(x){return before.eb.indexOf(x)<0;});
+  if(newB.length){var bd=BADGES.filter(function(x){return x.id===newB[0];})[0];
+    if(newB.indexOf("all")>=0){confetti();modal(ICON.star,"Perfect month!",M().reward?"Every box checked. Time to claim your prize: "+M().reward+".":"Every box checked. You earned a real treat.");}
+    else{if(newB[0]!=="first")confetti();setTimeout(function(){toast("Badge unlocked: <b>"+esc(bd.name)+"</b>");},newB[0]==="first"?0:900);}}
+}
+function findHabit(id){return habits().filter(function(h){return h.id===id;})[0];}
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.dgoal){S.dgoal[t.dataset.dgoal]=+t.value;save();render();toast("Goal updated");return;}
+  if(t.dataset&&t.dataset.h){
+    var h=findHabit(t.dataset.h),dd=t.dataset.d,mon0=mondayOf(new Date(dd+"T12:00:00")),pre=hstat(h,mon0),b0=renderBoard();
+    S.daily[dd]=S.daily[dd]||{};if(t.checked)S.daily[dd][h.id]=1;else{delete S.daily[dd][h.id];if(!Object.keys(S.daily[dd]).length)delete S.daily[dd];}
+    var post=hstat(h,mon0),a0=renderBoard();save();
+    if(t.checked)celebrate(b0,a0,(!pre.met&&post.met?"Weekly goal hit: <b>"+esc(h.text)+"</b> +"+(DXP+DBONUS)+" XP":CHEERS[Math.floor(Math.random()*CHEERS.length)]+" <b>+"+DXP+" XP</b>"));
+    renderToolbar();renderQuests();
+    var nb=document.querySelector('.box[data-h="'+h.id+'"][data-d="'+dd+'"]');if(nb)nb.focus();return;}
+  if(t.dataset&&t.dataset.hrs){
+    var hh=findHabit(t.dataset.hrs),d2=t.dataset.d,mon1=mondayOf(new Date(d2+"T12:00:00")),p1=hstat(hh,mon1),b1=renderBoard();
+    var v=Math.max(0,Math.min(24,Math.round((parseFloat(t.value)||0)*4)/4));
+    S.daily[d2]=S.daily[d2]||{};if(v)S.daily[d2][hh.id]=v;else{delete S.daily[d2][hh.id];if(!Object.keys(S.daily[d2]).length)delete S.daily[d2];}
+    t.value=v||"";t.classList.toggle("has",!!v);
+    var p2=hstat(hh,mon1),a1=renderBoard();save();
+    var gp=$("gp_"+hh.id);if(gp){gp.textContent=(+p2.hrs.toFixed(2))+" / "+p2.goal+" hrs";gp.classList.toggle("met",p2.met);}
+    var dm=0,dsl=0;habits().forEach(function(x){var s2=hstat(x,view.dw);if(s2.slot){dsl++;if(s2.met)dm++;}});
+    if($("dProg"))$("dProg").textContent=dm+"/"+dsl+" goals";if($("dBar"))$("dBar").style.width=(dsl?Math.round(dm/dsl*100):0)+"%";
+    var gain=p2.xp-p1.xp;
+    if(gain>0)celebrate(b1,a1,(!p1.met&&p2.met?"Crochet goal reached: <b>"+(+p2.hrs.toFixed(2))+" hours</b> this week! +"+gain+" XP":"Another hour of crochet! <b>+"+gain+" XP</b>"));
+    else if(v)toast((+p2.hrs.toFixed(2))+" hours this week");
+    renderToolbar();return;}
+});
 document.addEventListener("change",function(e){
   var b=e.target;
   if(b.dataset&&b.dataset.start){S.starts[b.dataset.start]=+b.value;save();render();toast("Schedule updated");return;}
@@ -587,7 +809,7 @@ document.addEventListener("change",function(e){
       if(gone>0){toast("Mountain shrinking! <b>"+fmt(gone)+" gone</b>");if(s.start&&v===0)confetti();}}
     else{s.start=v;if(!s.cur||s.cur>v)s.cur=v;}
     save();renderQuests();return;}
-  if(!b.classList.contains("box"))return;
+  if(!b.classList.contains("box")||b.dataset.h)return;
   var before=renderBoard();
   var k=b.dataset.w!=="0"?b.dataset.t+"@"+b.dataset.w:b.dataset.t;
   if(b.checked)M().done[k]=1;else delete M().done[k];
@@ -605,10 +827,28 @@ document.addEventListener("change",function(e){
   save();renderToolbar();renderQuests();
   var nb=document.querySelector('.box[data-t="'+b.dataset.t+'"][data-w="'+b.dataset.w+'"]');if(nb)nb.focus();
 });
-document.addEventListener("toggle",function(e){if(e.target.classList&&e.target.classList.contains("bd-manage")){S.bdOpen=e.target.open;save();}},true);
+document.addEventListener("toggle",function(e){if(e.target.classList&&e.target.classList.contains("bd-manage")){S.bdOpen=e.target.open;save();}
+  if(e.target.classList&&e.target.classList.contains("dh-manage")){S.dhOpen=e.target.open;save();}},true);
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-week]");
-  if(t){var v=t.dataset.week;view.week=(v==="all"||v==="plan")?v:+v;render();return;}
+  if(t){var v=t.dataset.week;view.week=(v==="all"||v==="plan")?v:+v;
+    if(typeof view.week==="number")view.dw=(isNowMonth()&&view.week===currentWeek())?defaultDW():clampDW(new Date(view.y,view.m,[1,8,15,22][view.week-1]));render();return;}
+  var nv=e.target.closest("[data-dwnav]");
+  if(nv){var ws=weeksOf(view.y,view.m),i=ws.map(ymd).indexOf(ymd(view.dw))+(+nv.dataset.dwnav);
+    if(i<0){view.m--;if(view.m<0){view.m=11;view.y--;}var w2=weeksOf(view.y,view.m);view.dw=w2[w2.length-1];view.week="all";render();}
+    else if(i>=ws.length){view.m++;if(view.m>11){view.m=0;view.y++;}view.dw=weeksOf(view.y,view.m)[0];view.week="all";render();}
+    else{view.dw=ws[i];renderQuests();}
+    var nb2=document.querySelector('[data-dwnav="'+nv.dataset.dwnav+'"]');if(nb2)nb2.focus();return;}
+  var dd=e.target.closest("[data-ddel]");
+  if(dd){var hid=dd.dataset.ddel;if(!confirm("Remove this daily habit? Reset month brings back built-in habits."))return;
+    if(S.dcustom.some(function(c){return c.id===hid;}))S.dcustom=S.dcustom.filter(function(c){return c.id!==hid;});else S.hidden.push("d."+hid);save();render();return;}
+  var bdl=e.target.closest("[data-billdel]");
+  if(bdl){S.bills[mKey()]=(S.bills[mKey()]||[]).filter(function(b){return b.id!==bdl.dataset.billdel;});save();renderQuests();return;}
+  var rs=e.target.closest("[data-rst]");
+  if(rs){var r=S.reimb.filter(function(x){return x.id===rs.dataset.rid;})[0];if(r){var f=rs.dataset.rst;r[f]=!r[f];
+    if(f==="paid"){r.paidOn=r.paid?ymd(now).slice(0,7):null;if(r.paid){r.sub=true;toast("Paid! <b>"+esc(r.text)+"</b>");}}save();renderQuests();}return;}
+  var rd=e.target.closest("[data-rdel]");
+  if(rd){if(!confirm("Remove this reimbursement from the tracker?"))return;S.reimb=S.reimb.filter(function(x){return x.id!==rd.dataset.rdel;});save();renderQuests();return;}
   var h=e.target.closest("[data-toggle]");
   if(h){S.collapsed[h.dataset.toggle]=!S.collapsed[h.dataset.toggle];save();renderQuests();return;}
   var bdel=e.target.closest("[data-bdel]");
@@ -625,8 +865,10 @@ document.addEventListener("click",function(e){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);toast("Backup saved");return;}
   if(e.target.closest("#restoreBtn")){$("restoreFile").click();return;}
   if(e.target.closest("#resetBtn")){
-    if(confirm("Clear all checkmarks for "+$("monthLabel").textContent+" and restore any built-in tasks you removed? Your own tasks, birthdays and schedule stay.")){
-      delete S.months[mKey()];S.hidden=[];save();render();toast("Fresh start");}
+    if(confirm("Clear all checkmarks and daily habit entries for "+$("monthLabel").textContent+" and restore any built-in tasks you removed? Your own tasks, birthdays, schedule, bill log and reimbursements stay.")){
+      delete S.months[mKey()];S.hidden=[];
+      weeksOf(view.y,view.m).forEach(function(mon){for(var i=0;i<7;i++)delete S.daily[ymd(addD(mon,i))];});
+      save();render();toast("Fresh start");}
   }
 });
 $("restoreFile").addEventListener("change",function(){
@@ -641,6 +883,19 @@ document.addEventListener("submit",function(e){
   if(e.target.id==="bdForm"){e.preventDefault();var f=e.target,n=f.name.value.trim(),m=+f.m.value,d=+f.d.value;
     if(!n||!d||d>31)return;S.bdays.push({id:"b"+Date.now().toString(36),name:n,m:m,d:d,card:f.card.checked});save();render();toast("Birthday added for "+esc(n));
     var nf=document.querySelector("#bdForm input[name=name]");if(nf)nf.focus();return;}
+  if(e.target.id==="dhForm"){e.preventDefault();var df=e.target,dn=df.name.value.trim();if(!dn)return;
+    S.dcustom.push({id:"dc"+Date.now().toString(36),text:dn,goal:Math.min(+df.goal.value,df.work.checked?5:7),work:df.work.checked});save();render();toast("Daily habit added");return;}
+  var bf=e.target.closest("[data-bill]");
+  if(bf){e.preventDefault();var bn=bf.name.value.trim();if(!bn)return;var w=+bf.dataset.bill,k=mKey();
+    S.bills[k]=S.bills[k]||[];S.bills[k].push({id:"p"+Date.now().toString(36),w:w,name:bn,amt:parseAmt(bf.amt.value)});
+    var bt=QUESTS.filter(function(q){return q.billLog;})[0],tk="bills.0@"+w,b0=renderBoard(),auto=!M().done[tk]&&S.hidden.indexOf("bills.0")<0;
+    if(auto)M().done[tk]=1;var a0=renderBoard();save();
+    if(auto)celebrate(b0,a0,"Bill logged. Week "+w+" checked off! <b>+"+bt.tasks[0][1]+" XP</b>");else toast("Logged: <b>"+esc(bn)+"</b>");
+    renderToolbar();renderQuests();var nf3=document.querySelector('[data-bill="'+w+'"] input');if(nf3)nf3.focus();return;}
+  var rf=e.target.closest("[data-reimb]");
+  if(rf){e.preventDefault();var rn=rf.name.value.trim();if(!rn)return;
+    S.reimb.push({id:"r"+Date.now().toString(36),text:rn,amt:parseAmt(rf.amt.value),added:mKey(),sub:false,paid:false});save();renderQuests();toast("Added to the tracker");
+    var nf4=document.querySelector('[data-reimb] input');if(nf4)nf4.focus();return;}
   var fm=e.target.closest("[data-add]");if(!fm)return;e.preventDefault();
   var inp=fm.querySelector("input"),v=inp.value.trim();if(!v)return;
   var q=fm.dataset.add,sel=fm.querySelector("select"),c={id:"c"+Date.now().toString(36),q:q,text:v,xp:10};
@@ -655,13 +910,14 @@ document.addEventListener("input",function(e){
   if(e.target.id==="reward"){M().reward=e.target.value;save();}
   if(e.target.id==="bossName"){M().boss=e.target.value;save();}
 });
-$("prevM").onclick=function(){view.m--;if(view.m<0){view.m=11;view.y--;}if(view.week!=="plan")view.week=currentWeek();render();};
-$("nextM").onclick=function(){view.m++;if(view.m>11){view.m=0;view.y++;}if(view.week!=="plan")view.week=currentWeek();render();};
+$("prevM").onclick=function(){view.m--;if(view.m<0){view.m=11;view.y--;}if(view.week!=="plan")view.week=currentWeek();view.dw=defaultDW();render();};
+$("nextM").onclick=function(){view.m++;if(view.m>11){view.m=0;view.y++;}if(view.week!=="plan")view.week=currentWeek();view.dw=defaultDW();render();};
 
 render();
 /* ---- Monthly report (email via the user's own mail app) ---- */
 function withMonth(y,m,fn){var sv={y:view.y,m:view.m};view.y=y;view.m=m;try{return fn();}finally{view.y=sv.y;view.m=sv.m;}}
-function hasMonth(y,m){var k=y+"-"+String(m+1).padStart(2,"0"),d=S.months[k];return !!(d&&Object.keys(d.done||{}).length);}
+function hasMonth(y,m){var k=y+"-"+String(m+1).padStart(2,"0"),d=S.months[k];if(d&&Object.keys(d.done||{}).length)return true;
+  return Object.keys(S.daily).some(function(dk){return dk.slice(0,7)===k;});}
 function buildReport(y,m){
   return withMonth(y,m,function(){
     var T=totals(),li=levelFor(T.xp),eb=earnedBadges(T),mo=M(),L=[];
@@ -673,8 +929,22 @@ function buildReport(y,m){
     L.push("Badges ("+eb.length+"): "+(eb.length?BADGES.filter(function(b){return eb.indexOf(b.id)>=0;}).map(function(b){return b.name;}).join(", "):"none yet"));
     if(mo.boss)L.push("Boss Battle: "+mo.boss);
     L.push("");L.push("BY SECTION");
+    if(T.per.daily.total)L.push((T.per.daily.done===T.per.daily.total?"[x] ":"[ ] ")+"Daily Habits (weekly goals met): "+T.per.daily.done+"/"+T.per.daily.total);
     QUESTS.forEach(function(q){var p=T.per[q.id];if(!p.total)return;
       L.push((p.done===p.total?"[x] ":"[ ] ")+q.name+": "+p.done+"/"+p.total);});
+    var hs=habits(),wk=weeksOf(y,m),hr=[];
+    hs.forEach(function(h){var mt2=0,sl=0,hrs=0;wk.forEach(function(w){var st=hstat(h,w);if(st.slot){sl++;if(st.met)mt2++;}if(h.hours)hrs+=st.hrs;});
+      if(h.hours)L.push("","CROCHET: "+(+hrs.toFixed(2))+" hours this month (goal "+h.goal+" hrs a week; met "+mt2+" of "+sl+" weeks)");
+      else if(sl)hr.push({t:h.text,r:mt2/sl,s:mt2+"/"+sl});});
+    if(hr.length){var srt=hr.slice().sort(function(a,b){return b.r-a.r;});
+      L.push("","DAILY HABITS (weeks the goal was met)");var top=srt.filter(function(x){return x.r>0;}).slice(0,3);if(top.length)L.push("Strongest: "+top.map(function(x){return x.t+" "+x.s;}).join("; "));
+      var weak=srt.filter(function(x){return x.r<1;}).slice(-3).reverse();if(weak.length)L.push("Needs attention: "+weak.map(function(x){return x.t+" "+x.s;}).join("; "));}
+    var bl=S.bills[y+"-"+String(m+1).padStart(2,"0")]||[];
+    if(bl.length){var bt2=0;bl.forEach(function(b){if(b.amt!=null)bt2+=b.amt;});
+      L.push("","BILLS PAID ("+bl.length+(bt2?", "+money(bt2):"")+")");L.push(bl.slice().sort(function(a,b){return a.w-b.w;}).map(function(b){return b.name+(b.amt!=null?" "+money(b.amt):"");}).join("; "));}
+    var ro=S.reimb.filter(function(r){return !r.paid;});
+    if(ro.length){var ow=0;ro.forEach(function(r){if(r.amt!=null)ow+=r.amt;});
+      L.push("","REIMBURSEMENTS STILL WAITING ("+ro.length+(ow?", "+money(ow):"")+")");ro.slice(0,6).forEach(function(r){L.push("- "+r.text+(r.amt!=null?" "+money(r.amt):"")+(r.sub?" (submitted)":" (not submitted)"));});}
     var open=[];
     QUESTS.forEach(function(q){if(!(q.special||q.birthdays||q.boss||q.week))return;
       taskList(q).forEach(function(t){if(!isDone(t,0))open.push("- "+t.text);});});
